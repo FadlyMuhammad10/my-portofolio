@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Fadly Hidayat — Portfolio
 
-## Getting Started
+Halaman utama personal portfolio dengan Next.js App Router, TypeScript, Tailwind CSS, dan Lucide. Desain mengikuti HTML referensi: tema gelap, aksen biru, dan bagian Hero, About, Featured Projects, Technical Skills, serta Contact.
 
-First, run the development server:
+## Menjalankan proyek
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000. Untuk validasi dan production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build pertama memerlukan akses internet untuk mengunduh Red Hat Text, Radio Canada Big, dan Fira Code melalui `next/font/google`. Font kemudian disajikan oleh aplikasi sendiri.
 
-## Learn More
+## Struktur
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx`: komposisi halaman utama (Server Component).
+- `app/projects/layout.tsx`: header, navigasi kembali ke beranda, dan footer untuk halaman proyek.
+- `app/projects/go-chat-service/page.tsx`: case study Go Chat Service di `/projects/go-chat-service`.
+- `app/projects/storewell-api/page.tsx`: case study Storewell di `/projects/storewell-api`.
+- `app/layout.tsx`: font dan metadata SEO/Open Graph.
+- `app/globals.css`: token warna, tipografi, dan gaya global.
+- `components/portfolio/`: komponen per bagian dan kartu yang dapat digunakan ulang. Hanya `site-header.tsx` yang menjadi Client Component untuk menu mobile.
+- `data/portfolio.ts`: profil, navigasi, proyek, skills, dan kontak.
+- `data/case-studies/go-chat-service.ts`: konten, diagram, dan konfigurasi screenshot case study Go Chat.
+- `data/case-studies/storewell-api.ts`: konten, diagram, dan konfigurasi screenshot Storewell.
+- `data/case-studies/types.ts`: tipe hero dan gambar yang dipakai bersama oleh kedua case study.
+- `components/case-study/`: komponen section, hero, figure, dan grid detail case study.
+- `public/images/projects/`: gambar proyek dari referensi, termasuk gambar Storewell yang diekstrak dari HTML. Keduanya ditampilkan melalui `next/image`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Mengganti konten
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Edit `data/portfolio.ts` untuk mengubah profil, summary (`profile.description`), About (`about`), tautan sosial, daftar proyek, atau skills. Pengantar bagian lainnya ada di komponen masing-masing. Metadata di `app/layout.tsx` mengikuti nama, role, dan summary profil.
 
-## Deploy on Vercel
+- **CV:** letakkan PDF di `public/cv/`, lalu isi `profile.cvHref` dengan `/cv/nama-file.pdf`. Selama nilainya `null`, tombol menampilkan **Request CV** dan membuka email.
+- **Case study:** isi `caseStudyHref` pada proyek dengan URL yang sudah tersedia. Selama nilainya `null`, kartu menampilkan **Case study coming soon**.
+- **Go Chat:** sudah terhubung ke `/projects/go-chat-service`. Edit konten di `data/case-studies/go-chat-service.ts`. Untuk screenshot aplikasi, isi `applicationScreenshot` dengan `src`, `alt`, `width`, `height`, dan `caption`; asetnya diletakkan di `public/`. Diagram dapat diklik untuk dibuka dalam ukuran penuh.
+- Halaman **Storewell** di `/projects/storewell-api` menggunakan daftar teknologi dari `storewellProject.technologies` di `data/portfolio.ts`. Edit konten dan `applicationScreenshot` di `data/case-studies/storewell-api.ts`.
+- Alamat email, profil sosial, dan URL repository mengikuti HTML referensi; sesuaikan jika diperlukan sebelum publikasi.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tidak ada dependency UI tambahan. Menu mobile mendukung Escape, klik di luar menu, dan penutupan setelah memilih bagian. Tersedia skip link, fokus keyboard, dan dukungan reduced motion.
