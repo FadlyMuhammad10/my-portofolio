@@ -21,8 +21,7 @@ export const profile = {
   email: "fadly9747@gmail.com",
   github: "https://github.com/FadlyMuhammad10",
   linkedin: "https://www.linkedin.com/in/fadly-muhammad10/",
-  // Add the PDF to public and set its URL, e.g. /cv/muhammad-fadly-hidayat.pdf.
-  cvHref: null as string | null,
+  cvHref: "/files/Muhammad-Fadly-Hidayat-resume-en.pdf",
 };
 
 export const about = {
